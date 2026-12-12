@@ -198,7 +198,7 @@ class _SplashScreenState extends State<SplashScreen>
               position: _wordmarkSlide,
               child: FadeTransition(
                 opacity: _wordmarkOpacity,
-                child: Text('Sage',
+                child: Text(AppBrand.wordmark,
                     style: SageText.wordmark(color: SageColors.moss)
                         .copyWith(fontSize: 36)),
               ),

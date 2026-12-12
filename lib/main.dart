@@ -37,7 +37,7 @@ class SageApp extends StatelessWidget {
       builder: (context, isDark, _) {
         return MaterialApp(
           key: ValueKey(isDark),
-          title: 'Sage Health',
+          title: AppBrand.health,
           theme: isDark ? SageTheme.dark : SageTheme.light,
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,

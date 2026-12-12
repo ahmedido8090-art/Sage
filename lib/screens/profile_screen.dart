@@ -275,19 +275,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       backgroundColor: SageColors.linen,
       appBar: AppBar(
-        title: Text('Profile', style: SageText.headline()),
+        title: Text(_isEditing ? 'Edit profile' : 'Profile',
+            style: SageText.headline()),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           if (!_isEditing)
             IconButton(
+              tooltip: 'Edit profile',
               icon: Icon(Icons.edit_outlined, color: SageColors.moss),
               onPressed: () {
                 setState(() {
                   _isEditing = true;
                 });
               },
+            )
+          else ...[
+            TextButton(
+              onPressed: _isLoading
+                  ? null
+                  : () {
+                      setState(() {
+                        _isEditing = false;
+                        _loadUserData();
+                      });
+                    },
+              child: Text('Cancel', style: TextStyle(color: SageColors.clay)),
             ),
+            TextButton(
+              onPressed: _isLoading ? null : _updateProfile,
+              child: Text('Save',
+                  style: TextStyle(
+                      color: SageColors.moss, fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(width: 4),
+          ],
         ],
       ),
       body: Reveal(
@@ -605,8 +627,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       isDark
-                                          ? 'On — easier on the eyes at night'
-                                          : 'Off — bright and clean',
+                                          ? 'On — Bella mode, easier on the eyes at night'
+                                          : 'Off — Sage mode, bright and clean',
                                       style: TextStyle(
                                           fontSize: 11.5,
                                           color: SageColors.inkSoft),

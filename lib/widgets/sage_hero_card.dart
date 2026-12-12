@@ -14,7 +14,7 @@ import 'reveal.dart';
 
 class SageHeroCard extends StatelessWidget {
   final bool isConnected;
-  final int batteryLevel;
+  final int spo2;   // % (0 = no reading)
   final int heartRate;
   final String subLabel;
   final VoidCallback onConnectPressed;
@@ -22,7 +22,7 @@ class SageHeroCard extends StatelessWidget {
   const SageHeroCard({
     super.key,
     required this.isConnected,
-    required this.batteryLevel,
+    required this.spo2,
     required this.heartRate,
     required this.onConnectPressed,
     this.subLabel = 'Resting',
@@ -76,7 +76,7 @@ class SageHeroCard extends StatelessWidget {
                           duration: SageMotion.valueChange,
                           child: Text(
                             isConnected
-                                ? 'Sage Band · Connected'
+                                ? '${AppBrand.name} Band · Connected'
                                 : 'Tap to connect band',
                             key: ValueKey(isConnected),
                             style: TextStyle(
@@ -93,7 +93,7 @@ class SageHeroCard extends StatelessWidget {
                   duration: SageMotion.valueChange,
                   opacity: isConnected ? 1.0 : 0.0,
                   child: Text(
-                    '$batteryLevel%',
+                    spo2 > 0 ? 'SpO\u2082 $spo2%' : 'SpO\u2082 --',
                     style: SageText.mono(
                       size: 11.5,
                       weight: FontWeight.w400,

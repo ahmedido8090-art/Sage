@@ -157,7 +157,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 Text('Tell us about yourself', style: SageText.headline()),
                 const SizedBox(height: 6),
                 Text(
-                  'Create your Sage Health account',
+                  'Create your ${AppBrand.health} account',
                   style: TextStyle(color: SageColors.inkSoft, fontSize: 13.5),
                 ),
 

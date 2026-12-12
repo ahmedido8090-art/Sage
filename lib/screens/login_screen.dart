@@ -142,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Reveal(
                     child: Column(
                       children: [
-                        Text('Sage',
+                        Text(AppBrand.wordmark,
                             style: SageText.wordmark().copyWith(fontSize: 32)),
                         const SizedBox(height: 10),
                         Text(

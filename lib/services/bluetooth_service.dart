@@ -58,6 +58,7 @@ class BluetoothService {
   String _buffer = '';
   int _heartRate = 0;
   int _steps = 0;
+  int _spo2 = 0;
 
   // -----------------------------------------------------------------------
   // SCANNING LOGIC
@@ -204,22 +205,49 @@ class BluetoothService {
       final services = await device.discoverServices();
       fbp.BluetoothCharacteristic? rx;
 
-      // Find a read/notify characteristic (HM-10 / AT-09 generic)
+      // Prefer a NOTIFY characteristic outside the standard GAP/GATT services
+      // (0x1800/0x1801), e.g. FFE1 on HM-10 style UART modules. Fall back to any
+      // notify characteristic, and only then to read-only.
+      bool isStd(fbp.BluetoothService sv) {
+        final u = sv.uuid.str.toLowerCase();
+        return u == '1800' || u == '1801' || u.startsWith('00001800') || u.startsWith('00001801');
+      }
+
       for (final s in services) {
+        if (isStd(s)) continue;
         for (final c in s.characteristics) {
-          if (c.properties.notify || c.properties.read) {
+          if (c.properties.notify || c.properties.indicate) {
             rx = c;
             break;
           }
         }
         if (rx != null) break;
       }
+      if (rx == null) {
+        for (final s in services) {
+          if (isStd(s)) continue;
+          for (final c in s.characteristics) {
+            if (c.properties.read) {
+              rx = c;
+              break;
+            }
+          }
+          if (rx != null) break;
+        }
+      }
+      if (kDebugMode) {
+        for (final s in services) {
+          debugPrint('BLE svc ${s.uuid} chars: ' +
+              s.characteristics.map((c) => '${c.uuid}').join(','));
+        }
+        debugPrint('BLE chosen rx: ${rx?.uuid}');
+      }
 
       if (rx == null) throw Exception("No suitable characteristic found");
 
       _bleRxChar = rx;
 
-      if (rx.properties.notify) {
+      if (rx.properties.notify || rx.properties.indicate) {
         await rx.setNotifyValue(true);
         _bleNotifSub = rx.lastValueStream.listen((value) {
           if (value.isNotEmpty) _onData(Uint8List.fromList(value));
@@ -288,6 +316,7 @@ class BluetoothService {
       final parts = line.split(',');
       int? hr;
       int? st;
+      int? sp;
 
       for (final p in parts) {
         final kv = p.split(':');
@@ -297,13 +326,16 @@ class BluetoothService {
 
         if (key == 'HR') hr = int.tryParse(value);
         if (key == 'ST') st = int.tryParse(value);
+        if (key == 'SP') sp = int.tryParse(value);
       }
 
       if (hr != null) _heartRate = hr;
       if (st != null) _steps = st;
+      if (sp != null) _spo2 = sp;
 
       // Store the data persistently
-      if (hr != null) {
+      // Only persist real readings (the band sends HR:0 when there is no finger).
+      if (hr != null && hr > 0) {
         DataStorageService().saveBandData(
           heartRate: hr,
           steps: _steps,
@@ -318,6 +350,7 @@ class BluetoothService {
           isConnected: isConnected.value,
           calories: _steps * 0.04,
           sleepHours: 0,
+          spo2: _spo2,
         ),
       );
     } catch (_) {}

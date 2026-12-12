@@ -1,4 +1,6 @@
 // services/wellness_quote_service.dart
+import 'dart:math';
+
 import '../models/health_data.dart';
 import '../models/bella_data.dart';
 
@@ -11,7 +13,6 @@ class WellnessQuoteService {
   // right emotional register. A null bucket = general / works anywhere.
 
   static final List<_TaggedQuote> _pool = [
-    // highStress — calming, parasympathetic, grounding
     _TaggedQuote(
       quote: Quote(
         text: 'Breathing in, I calm my body. Breathing out, I smile.',
@@ -31,7 +32,7 @@ class WellnessQuoteService {
     _TaggedQuote(
       quote: Quote(
         text:
-            'Almost everything will work again if you unplug it for a few minutes — including you.',
+            'Almost everything will work again if you unplug it for a few minutes, including you.',
         author: 'Anne Lamott',
         category: 'Rest',
       ),
@@ -40,14 +41,12 @@ class WellnessQuoteService {
     _TaggedQuote(
       quote: Quote(
         text:
-            'You don\'t have to see the whole staircase, just take the first step.',
-        author: 'Martin Luther King Jr.',
+            'Within you there is a stillness and a sanctuary to which you can retreat at any time and be yourself.',
+        author: 'Hermann Hesse',
         category: 'Mindfulness',
       ),
       bucket: _QuoteBucket.highStress,
     ),
-
-    // lowEnergy — gentle encouragement, not aggressive motivation
     _TaggedQuote(
       quote: Quote(
         text:
@@ -59,8 +58,8 @@ class WellnessQuoteService {
     ),
     _TaggedQuote(
       quote: Quote(
-        text: 'Even the smallest step forward is still a step forward.',
-        author: 'Unknown',
+        text: 'A journey of a thousand miles begins with a single step.',
+        author: 'Lao Tzu',
         category: 'Motivation',
       ),
       bucket: _QuoteBucket.lowEnergy,
@@ -75,15 +74,12 @@ class WellnessQuoteService {
     ),
     _TaggedQuote(
       quote: Quote(
-        text:
-            'Your body can stand almost anything. It\'s your mind you have to convince.',
-        author: 'Unknown',
-        category: 'Motivation',
+        text: 'Nature does not hurry, yet everything is accomplished.',
+        author: 'Lao Tzu',
+        category: 'Patience',
       ),
       bucket: _QuoteBucket.lowEnergy,
     ),
-
-    // poorSleep — restorative, sleep-positive, patience
     _TaggedQuote(
       quote: Quote(
         text:
@@ -104,8 +100,8 @@ class WellnessQuoteService {
     ),
     _TaggedQuote(
       quote: Quote(
-        text: 'The night is for rest. Tomorrow is for everything else.',
-        author: 'Unknown',
+        text: 'Sleep, that knits up the ravell\'d sleave of care.',
+        author: 'William Shakespeare',
         category: 'Sleep',
       ),
       bucket: _QuoteBucket.poorSleep,
@@ -113,22 +109,11 @@ class WellnessQuoteService {
     _TaggedQuote(
       quote: Quote(
         text:
-            'Each night, when I go to sleep, I die. And the next morning, I am reborn.',
-        author: 'Mahatma Gandhi',
+            'There is a time for many words, and there is also a time for sleep.',
+        author: 'Homer',
         category: 'Sleep',
       ),
       bucket: _QuoteBucket.poorSleep,
-    ),
-
-    // thriving — celebratory, momentum, holistic
-    _TaggedQuote(
-      quote: Quote(
-        text:
-            'Health is a state of complete harmony of the body, mind and spirit.',
-        author: 'B.K.S. Iyengar',
-        category: 'Holistic Health',
-      ),
-      bucket: _QuoteBucket.thriving,
     ),
     _TaggedQuote(
       quote: Quote(
@@ -156,40 +141,45 @@ class WellnessQuoteService {
       ),
       bucket: _QuoteBucket.thriving,
     ),
-
-    // coasting — general, mindset, balanced
     _TaggedQuote(
       quote: Quote(
-        text: 'The mind is everything. What you think you become.',
-        author: 'Buddha',
-        category: 'Mindset',
-      ),
-      bucket: _QuoteBucket.coasting,
-    ),
-    _TaggedQuote(
-      quote: Quote(
-        text:
-            'To keep the body in good health is a duty, otherwise we shall not be able to keep our mind strong and clear.',
-        author: 'Buddha',
+        text: 'The first wealth is health.',
+        author: 'Ralph Waldo Emerson',
         category: 'Physical Health',
       ),
+      bucket: _QuoteBucket.thriving,
+    ),
+    _TaggedQuote(
+      quote: Quote(
+        text: 'Why should a man die who has sage in his garden?',
+        author: 'Medieval Salernitan proverb',
+        category: 'Sage',
+      ),
       bucket: _QuoteBucket.coasting,
     ),
     _TaggedQuote(
       quote: Quote(
         text:
-            'An apple a day keeps the doctor away — but a walk, some water, and good sleep keep everything away.',
-        author: 'Unknown',
+            'Knowing others is intelligence; knowing yourself is true wisdom.',
+        author: 'Lao Tzu',
+        category: 'Wisdom',
+      ),
+      bucket: _QuoteBucket.coasting,
+    ),
+    _TaggedQuote(
+      quote: Quote(
+        text:
+            'It is health that is real wealth, and not pieces of gold and silver.',
+        author: 'Mahatma Gandhi',
         category: 'Holistic Health',
       ),
       bucket: _QuoteBucket.coasting,
     ),
     _TaggedQuote(
       quote: Quote(
-        text:
-            'Small daily improvements are the key to staggering long-term results.',
-        author: 'Unknown',
-        category: 'Mindset',
+        text: 'Walking is man\'s best medicine.',
+        author: 'Hippocrates',
+        category: 'Exercise',
       ),
       bucket: _QuoteBucket.coasting,
     ),
@@ -280,21 +270,21 @@ class WellnessQuoteService {
     return _QuoteBucket.coasting;
   }
 
+  static final Random _rng = Random();
+  static String? _lastText;
+
   static Quote _pickFromBucket(_QuoteBucket bucket) {
-    final candidates = _pool.where((t) => t.bucket == bucket).toList();
-    if (candidates.isEmpty) {
-      // Fallback — should never happen
-      return _pool[_pseudoRandom(_pool.length)].quote;
-    }
-    return candidates[_pseudoRandom(candidates.length)].quote;
+    var candidates = _pool.where((t) => t.bucket == bucket).toList();
+    if (candidates.isEmpty) candidates = List.of(_pool);
+    // Never show the same quote twice in a row (so Refresh always changes it).
+    final fresh = candidates.where((t) => t.quote.text != _lastText).toList();
+    final from = fresh.isEmpty ? candidates : fresh;
+    final picked = from[_rng.nextInt(from.length)].quote;
+    _lastText = picked.text;
+    return picked;
   }
 
-  /// Pseudo-random index stable within the current minute — so the quote
-  /// doesn't flicker on every rebuild but does rotate across sessions.
-  static int _pseudoRandom(int length) {
-    final seed = DateTime.now().millisecondsSinceEpoch ~/ 60000;
-    return seed % length;
-  }
+  static int _pseudoRandom(int length) => _rng.nextInt(length);
 }
 
 class _TaggedQuote {

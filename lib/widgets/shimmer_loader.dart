@@ -185,28 +185,29 @@ class ShimmerActivityTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return SageShimmer(
       child: Container(
-        width: 124,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        width: double.infinity,
+        height: 76,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
           color: SageColors.isDark ? SageColors.card : const Color(0xFFEEECE6),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(4),
-            topRight: Radius.circular(14),
-            bottomLeft: Radius.circular(14),
-            bottomRight: Radius.circular(14),
-          ),
+          borderRadius: BorderRadius.circular(18),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
             ShimmerBlock(
-                width: 20, height: 20, borderRadius: BorderRadius.circular(4)),
-            const SizedBox(height: 14),
-            ShimmerBlock(
-                width: 80, height: 13, borderRadius: BorderRadius.circular(5)),
-            const SizedBox(height: 5),
-            ShimmerBlock(
-                width: 55, height: 10, borderRadius: BorderRadius.circular(4)),
+                width: 48, height: 48, borderRadius: BorderRadius.circular(14)),
+            const SizedBox(width: 14),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ShimmerBlock(
+                    width: 110, height: 14, borderRadius: BorderRadius.circular(5)),
+                const SizedBox(height: 7),
+                ShimmerBlock(
+                    width: 160, height: 11, borderRadius: BorderRadius.circular(4)),
+              ],
+            ),
           ],
         ),
       ),

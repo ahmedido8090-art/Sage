@@ -90,6 +90,19 @@ class User {
     };
   }
 
+  // Older records may hold a String (or null) instead of a List.
+  static List<String> _parseDiseases(dynamic raw) {
+    if (raw is Iterable) return raw.map((e) => e.toString()).toList();
+    if (raw is String && raw.trim().isNotEmpty) {
+      return raw
+          .split(',')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+    }
+    return [];
+  }
+
   // Create User from Map
   factory User.fromMap(Map<String, dynamic> map) {
     return User(
@@ -99,10 +112,7 @@ class User {
       gender: map['gender'] ?? '',
       height: map['height']?.toDouble() ?? 0.0,
       weight: map['weight']?.toDouble() ?? 0.0,
-      chronicDiseases: (map['chronicDiseases'] as List?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          const [],
+      chronicDiseases: _parseDiseases(map['chronicDiseases']),
       dailyStepGoal: map['dailyStepGoal'] ?? 8000,
       waterGoal: map['waterGoal'] ?? 2500,
       caloriesGoal: map['caloriesGoal'] ?? 2000,

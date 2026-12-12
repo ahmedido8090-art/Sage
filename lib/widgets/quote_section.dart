@@ -29,7 +29,7 @@ class QuoteSection extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text('"$text"',
+            Text('\u201C$text\u201D',
                 textAlign: TextAlign.center, style: SageText.quote()),
             const SizedBox(height: 10),
             Text(

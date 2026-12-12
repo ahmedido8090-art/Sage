@@ -366,7 +366,7 @@ class _WellnessScreenState extends State<WellnessScreen> with RouteAware {
             : 'none logged';
         return 'You\'re behind on water today ($logged). That\'s your easiest win right now.';
       }
-      return 'No meals logged today. Tracking nutrition helps Sage give you better insights.';
+      return 'No meals logged today. Tracking nutrition helps ${AppBrand.name} give you better insights.';
     }
     if (_overallScore >= 80) {
       return 'You\'re thriving — keep up the healthy habits!';

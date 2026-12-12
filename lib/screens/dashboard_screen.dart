@@ -88,6 +88,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           isConnected: _bt.isConnected.value,
           calories: healthData.calories,
           sleepHours: healthData.sleepHours,
+          spo2: healthData.spo2,
         );
       });
     };
@@ -103,6 +104,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           isConnected: data.isConnected,
           calories: data.calories,
           sleepHours: healthData.sleepHours,
+          spo2: data.spo2,
         );
       });
     });
@@ -174,8 +176,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       await _bt.disconnect();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Sage Band Disconnected'),
+        SnackBar(
+          content: Text('${AppBrand.name} Band Disconnected'),
           backgroundColor: Colors.red,
         ),
       );
@@ -350,7 +352,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('sage', style: SageText.wordmark()),
+                Text(AppBrand.wordmark, style: SageText.wordmark()),
                 GestureDetector(
                   onTap: () => _switchTab(3),
                   child: CircleAvatar(
@@ -385,7 +387,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             else
               SageHeroCard(
                 isConnected: healthData.isConnected,
-                batteryLevel: healthData.batteryLevel,
+                spo2: healthData.spo2,
                 heartRate: safeHeart,
                 subLabel: _heartRateStatusLabel(safeHeart),
                 onConnectPressed: _handleConnectPress,
@@ -436,63 +438,55 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             const SizedBox(height: 12),
 
-            // ── Bella activity tiles
+            // ── Bella activity cards (stacked, full-width, no scrolling)
             if (_initialLoading)
-              SizedBox(
-                height: 126,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: const [
-                    ShimmerActivityTile(),
-                    SizedBox(width: 12),
-                    ShimmerActivityTile(),
-                    SizedBox(width: 12),
-                    ShimmerActivityTile(),
-                  ],
-                ),
+              Column(
+                children: const [
+                  ShimmerActivityTile(),
+                  SizedBox(height: 12),
+                  ShimmerActivityTile(),
+                  SizedBox(height: 12),
+                  ShimmerActivityTile(),
+                ],
               )
             else
-              SizedBox(
-                height: 126,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
+              Column(
+                children: [
+                  WellnessActivityTile(
+                    icon: Icons.water_drop_outlined,
+                    title: 'PurePlate',
+                    subtitle: _purePlateSubtitle(),
+                    accent: SageColors.clay,
+                    onTap: () => _push(const PurePlateScreen()),
+                  ),
+                  const SizedBox(height: 12),
+                  WellnessActivityTile(
+                    icon: Icons.nights_stay_outlined,
+                    title: 'ZZZify',
+                    subtitle: _zzzifySubtitle(),
+                    accent: SageColors.moss,
+                    onTap: () => _push(const ZZZifyScreen()),
+                  ),
+                  if ((UserService().currentUserObject?.chronicDiseases ?? [])
+                      .isNotEmpty) ...[
+                    const SizedBox(height: 12),
                     WellnessActivityTile(
-                      icon: Icons.water_drop_outlined,
-                      title: 'PurePlate',
-                      subtitle: _purePlateSubtitle(),
-                      accent: SageColors.clay,
-                      onTap: () => _push(const PurePlateScreen()),
-                    ),
-                    const SizedBox(width: 12),
-                    WellnessActivityTile(
-                      icon: Icons.nights_stay_outlined,
-                      title: 'ZZZify',
-                      subtitle: _zzzifySubtitle(),
-                      accent: SageColors.moss,
-                      onTap: () => _push(const ZZZifyScreen()),
-                    ),
-                    if ((UserService().currentUserObject?.chronicDiseases ?? [])
-                        .isNotEmpty) ...[
-                      const SizedBox(width: 12),
-                      WellnessActivityTile(
-                        icon: Icons.favorite_border,
-                        title: 'Chronic Care',
-                        subtitle: _chronicCareSubtitle(),
-                        accent: SageColors.sage,
-                        onTap: () => _push(const ChronicCareScreen()),
-                      ),
-                    ],
-                    const SizedBox(width: 12),
-                    WellnessActivityTile(
-                      icon: Icons.mood_outlined,
-                      title: 'Daily Check-in',
-                      subtitle: _checkinSubtitle(),
-                      accent: SageColors.amber,
-                      onTap: () => _push(const DailyCheckinScreen()),
+                      icon: Icons.favorite_border,
+                      title: 'Chronic Care',
+                      subtitle: _chronicCareSubtitle(),
+                      accent: SageColors.sage,
+                      onTap: () => _push(const ChronicCareScreen()),
                     ),
                   ],
-                ),
+                  const SizedBox(height: 12),
+                  WellnessActivityTile(
+                    icon: Icons.mood_outlined,
+                    title: 'Daily Check-in',
+                    subtitle: _checkinSubtitle(),
+                    accent: SageColors.amber,
+                    onTap: () => _push(const DailyCheckinScreen()),
+                  ),
+                ],
               ),
 
             const SizedBox(height: 24),

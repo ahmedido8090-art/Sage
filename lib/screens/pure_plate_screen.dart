@@ -791,7 +791,7 @@ class _PurePlateScreenState extends State<PurePlateScreen>
           severity: _FeedbackSeverity.good,
           title: 'Water target is well calibrated',
           body:
-              'Your $waterMl ml/day target is close to the $suggested ml Sage calculates '
+              'Your $waterMl ml/day target is close to the $suggested ml ${AppBrand.name} calculates '
               'for your profile. Good hydration underpins every other goal here.',
         ));
       }
@@ -853,7 +853,7 @@ class _PurePlateScreenState extends State<PurePlateScreen>
           severity: _FeedbackSeverity.good,
           title: 'Calorie target looks good',
           body:
-              'Your $calTarget kcal/day is well aligned with the $suggested kcal Sage recommends '
+              'Your $calTarget kcal/day is well aligned with the $suggested kcal ${AppBrand.name} recommends '
               'for your BMI${conditions.isNotEmpty ? ", age ($age), and conditions" : " and age ($age)"}. '
               'Stick to it consistently for the best results.',
         ));
@@ -2200,7 +2200,7 @@ class _PurePlateScreenState extends State<PurePlateScreen>
                   Icon(Icons.auto_awesome, color: SageColors.moss, size: 18),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text('Sage plan · ${plan.title}',
+                    child: Text('${AppBrand.name} plan · ${plan.title}',
                         style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 14.5,
@@ -2359,7 +2359,7 @@ class _PurePlateScreenState extends State<PurePlateScreen>
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Sage suggestion',
+                            Text('${AppBrand.name} suggestion',
                                 style: TextStyle(
                                     fontWeight: FontWeight.w700,
                                     fontSize: 14.5,
@@ -2433,7 +2433,7 @@ class _PurePlateScreenState extends State<PurePlateScreen>
                           setState(() {});
                           if (!mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: const Text('Sage targets applied'),
+                              content: Text('${AppBrand.name} targets applied'),
                               backgroundColor: SageColors.moss));
                         },
                         style: OutlinedButton.styleFrom(
@@ -2631,7 +2631,7 @@ class _PurePlateScreenState extends State<PurePlateScreen>
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Sage review of your plan',
+                                Text('${AppBrand.name} review of your plan',
                                     style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         fontSize: 14.5,

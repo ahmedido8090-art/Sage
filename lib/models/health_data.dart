@@ -17,7 +17,7 @@ class HealthData {
     required this.isConnected,
     required this.calories,
     required this.sleepHours,
-    this.spo2 = 98,
+    this.spo2 = 0,
     this.temperature = 36.7,
     this.batteryLevel = 78,
   });

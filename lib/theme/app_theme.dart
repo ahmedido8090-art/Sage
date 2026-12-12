@@ -45,6 +45,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// `ValueListenableBuilder<bool>` on [ThemeController.isDark] forces a full
 /// rebuild whenever that happens, so every screen picks up the new colors
 /// automatically without threading Theme.of(context) everywhere.
+/// The product name changes with the theme: "Sage" in light mode,
+/// "Bella" in dark mode. Read it at build time (MaterialApp is re-keyed on
+/// theme change, so every screen rebuilds with the right name).
+class AppBrand {
+  AppBrand._();
+  static String get name => ThemeController.isDark.value ? 'Bella' : 'Sage';
+  static String get health => '$name Health';
+
+  /// Logo form of the name (always lowercase): `sage` / `bella`.
+  /// Use [name] (capitalised) inside sentences.
+  static String get wordmark => name.toLowerCase();
+}
+
 class ThemeController {
   ThemeController._();
 
