@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+// models/health_data.dart (Updated)
+import 'package:material_ui/material_ui.dart';
 
 class HealthData {
   final int heartRate;
@@ -16,7 +17,7 @@ class HealthData {
     required this.isConnected,
     required this.calories,
     required this.sleepHours,
-    this.spo2 = 98,
+    this.spo2 = 0,
     this.temperature = 36.7,
     this.batteryLevel = 78,
   });
@@ -41,7 +42,7 @@ class WellnessActivity {
   final Color color;
   final String benefits;
   final String instructions;
-  final bool bmiFriendly;
+  final bool bmiFriendly; // Suitable for all BMI ranges
   final bool beginnerFriendly;
 
   WellnessActivity({

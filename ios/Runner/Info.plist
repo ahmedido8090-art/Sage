@@ -2,18 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>This app needs Bluetooth to connect to your Sage device.</string>
-    <key>NSBluetoothPeripheralUsageDescription</key>
-    <string>This app needs Bluetooth to connect to your Sage device.</string>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Location access is required to scan for Bluetooth devices.</string>
-    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>Location access is required to scan for Bluetooth devices.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Sage Health</string>
+	<string>Sage</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,6 +24,25 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -53,11 +64,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
-
-    <!-- BLUETOOTH PERMISSIONS REQUIRED FOR IOS -->
-    <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>We need Bluetooth access to connect to your SageBand for real-time health tracking.</string>
-    <key>NSBluetoothPeripheralUsageDescription</key>
-    <string>We need Bluetooth access to connect to your SageBand for real-time health tracking.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Sage uses Bluetooth to connect to your Sage band and read heart rate, steps and SpO2.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Sage uses Bluetooth to connect to your Sage band.</string>
 </dict>
 </plist>
